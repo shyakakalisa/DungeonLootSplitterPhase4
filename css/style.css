@@ -1,1 +1,186 @@
 
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+    color: #222222;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #243447;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Keep related controls inside separate panels. */
+.panel {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #243447;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #777777;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    background-color: #245b91;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #19446e;
+}
+
+button:disabled {
+    background-color: #666666;
+    color: white;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #245b91;
+    outline-offset: 3px;
+}
+
+/* Validation messages */
+.error {
+    color: #a12626;
+    font-weight: bold;
+}
+
+/* Loot table styling */
+.loot-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    table-layout: fixed;
+}
+
+.loot-table th,
+.loot-table td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.loot-table th {
+    background-color: #e5e9ef;
+}
+
+.remove-button {
+    background-color: #a12626;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.remove-button:hover {
+    background-color: #801d1d;
+}
+
+.total-row {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#splitResults {
+    background-color: #e8f1e8;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+/* Reset All is visually different from primary actions. */
+.reset-button {
+    background-color: #a12626;
+    margin-top: 15px;
+}
+
+.reset-button:hover {
+    background-color: #801d1d;
+}
+
+/* Visibility is controlled by the application state. */
+.hidden {
+    display: none;
+}
+
+.logic-explanation p {
+    margin-bottom: 12px;
+}
+
+/* Responsive layout for smaller screens. */
+@media screen and (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        margin: 10px auto;
+        padding: 0 10px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .loot-table th,
+    .loot-table td {
+        padding: 5px;
+        font-size: 13px;
+    }
+
+    .remove-button {
+        padding: 5px;
+        font-size: 12px;
+    }
+}
