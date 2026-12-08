@@ -269,3 +269,45 @@ resetButton.addEventListener("click", resetAll);
 // Restore application state before the first render.
 restoreState();
 updateUI();
+function syncToServer() {
+    const payload = {
+        studentId: "shyakaKalisa",
+        state: {
+            loot: loot,
+            partySize: partySize
+        }
+    };
+
+    const serverMessage = document.getElementById("serverMessage");
+
+    fetch("https://goldtop.hopto.org/save/shyakaKalisa", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    })
+    .then(response => {
+        if (response.status !== 200 && response.status !== 304) {
+            throw new Error("Request failed");
+        }
+
+        return response.json();
+    })
+    .then(data => {
+        if (
+            data.status === "saved" &&
+            data.studentId === "shyakaKalisa"
+        ) {
+            serverMessage.textContent = "Successfully synced to server.";
+        } else {
+            serverMessage.textContent = "Server synchronization failed.";
+        }
+    })
+    .catch(() => {
+        serverMessage.textContent = "Unable to sync to server.";
+    });
+}
+
+document.getElementById("syncButton")
+    .addEventListener("click", syncToServer);
